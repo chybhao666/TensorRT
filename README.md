@@ -18,6 +18,17 @@ This repository contains docker image of ubuntu16.04+cuda9.0+cudnn7.0+tensorrt3.
 
 Please following the instructions in https://github.com/NVIDIA/nvidia-docker/blob/master/README.md to install nvidia-docker.
 
+# Troubleshooting
+
+If `import tensorrt` fails with `ImportError: Please make sure you have pycuda installed` even though `import pycuda` works, check that the pycuda driver extension can be imported and that the container can see the NVIDIA driver (for example, run it with `nvidia-docker`):
+
+    python2.7 -c "import pycuda.driver"
+    nvidia-smi
+
+If `import pycuda.driver` fails, install `pycuda` into the same Python interpreter used to import `tensorrt` (this image uses Python 2.7):
+
+    python2.7 -m pip install pycuda
+
 # About TensorRT
 
 ![TensorRT](https://devblogs.nvidia.com/parallelforall/wp-content/uploads/2017/12/pasted-image-0-12-e1512971301482.png)
